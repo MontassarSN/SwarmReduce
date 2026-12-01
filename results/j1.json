@@ -1,0 +1,114 @@
+{
+ "job": {
+  "job_id": "j1",
+  "name": "wordcount",
+  "file": "reviews.jsonl",
+  "params": {
+   "min_stars": 1,
+   "max_stars": 2,
+   "top_n": 20
+  },
+  "state": "reduce",
+  "submitted_by": "client:cli",
+  "map": [
+   16,
+   16
+  ],
+  "reduce": [
+   4,
+   4
+  ],
+  "records": 200000,
+  "retries": 0,
+  "error": null,
+  "elapsed": 1.01,
+  "map_seconds": 1.01,
+  "reduce_seconds": 0.0
+ },
+ "result": {
+  "top": [
+   [
+    "after",
+    11388
+   ],
+   [
+    "lost",
+    11388
+   ],
+   [
+    "progress",
+    11388
+   ],
+   [
+    "update",
+    11388
+   ],
+   [
+    "laggy",
+    11297
+   ],
+   [
+    "unfair",
+    11297
+   ],
+   [
+    "down",
+    11295
+   ],
+   [
+    "servers",
+    11295
+   ],
+   [
+    "pay",
+    11290
+   ],
+   [
+    "win",
+    11290
+   ],
+   [
+    "matchmaking",
+    11285
+   ],
+   [
+    "terrible",
+    11285
+   ],
+   [
+    "ads",
+    11233
+   ],
+   [
+    "crashing",
+    11233
+   ],
+   [
+    "game",
+    11233
+   ],
+   [
+    "keeps",
+    11233
+   ],
+   [
+    "many",
+    11233
+   ],
+   [
+    "answers",
+    11107
+   ],
+   [
+    "never",
+    11107
+   ],
+   [
+    "support",
+    11107
+   ]
+  ],
+  "distinct_words": 22,
+  "total_words": 247568
+ }
+}

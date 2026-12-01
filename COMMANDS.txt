@@ -1,0 +1,39 @@
+python scripts/generate_sample.py --n 200000
+python scripts/collect_reviews.py --per-game 20000
+
+python scripts/run_cluster.py --workers 3 --processes 2
+
+python -m coordinator.server
+python -m worker.node --name w1 --processes 2
+python -m worker.node --name w2 --processes 2
+python -m worker.node --name w3 --processes 2
+
+python -m client.cli jobs
+python -m client.cli submit --job wordcount --file reviews.jsonl --param max_stars=2 --param top_n=10 --wait
+python -m client.cli submit --job wordcount --file reviews.jsonl --wait
+python -m client.cli submit --job game_stats --file reviews.jsonl --wait
+python -m client.cli submit --job volume --file reviews.jsonl --param granularity=hour --wait
+python -m client.cli status j1
+python -m client.cli result j1
+python -m client.cli --role admin stats
+
+python -m unittest discover -s tests -t . -v
+
+python bench/benchmark.py --file reviews.jsonl --job wordcount --workers 1 2 4
+python bench/chaos_test.py --scenario crash
+python scripts/security_demo.py
+python demos/race_condition.py
+python demos/deadlock_demo.py
+python demos/barrier_phases.py
+
+python scripts/gen_certs.py
+python -m coordinator.server --tls
+python -m worker.node --name w1 --processes 2 --tls
+python -m client.cli --tls submit --job game_stats --file reviews.jsonl --wait
+
+$env:SWARM_SECRET = "put-a-long-random-secret-here"
+python -m coordinator.server --host 0.0.0.0
+python -m worker.node --host 192.168.1.10 --name w9 --processes 2
+
+python -m worker.node --name w3 --processes 1 --die-after 3
+Get-Content logs\audit.log

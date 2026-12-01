@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SwarmReduce console</title>
+<style>
+:root {
+  --bg: #e8edf1; --panel: #ffffff; --ink: #101c26; --muted: #566876; --line: #c9d4db;
+  --accent: #0f6e8c; --ok: #1b8a5a; --warn: #a85f00; --err: #b3261e; --track: #dde5ea;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d151b; --panel: #14202a; --ink: #e5edf2; --muted: #8fa3b1; --line: #263742;
+    --accent: #52b6d4; --ok: #4cc38a; --warn: #e0a143; --err: #f0746c; --track: #1e2e39;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+header { display: flex; align-items: baseline; gap: 16px; padding: 18px 24px 8px; flex-wrap: wrap; }
+h1 { font-size: 20px; font-weight: 700; margin: 0; letter-spacing: -0.01em; }
+h2 { font-size: 14px; font-weight: 650; margin: 0 0 10px; }
+.sub { color: var(--muted); }
+#conn { margin-left: auto; font-size: 13px; }
+#conn::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--err); margin-right: 6px; }
+#conn.up::before { background: var(--ok); }
+main { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 16px; padding: 8px 24px 32px; }
+@media (max-width: 900px) { main { grid-template-columns: 1fr; padding: 8px 12px 24px; } }
+section { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 16px; min-width: 0; }
+.col { display: grid; gap: 16px; align-content: start; }
+.hero { display: flex; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+.big { font-size: 44px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.stats { display: flex; gap: 20px; flex-wrap: wrap; margin-left: auto; }
+.stat b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+.stat span { color: var(--muted); font-size: 12px; }
+canvas { width: 100%; height: 130px; display: block; margin-top: 12px; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+th { font-weight: 600; color: var(--muted); font-size: 12px; }
+tbody tr { cursor: pointer; }
+tbody tr:hover { background: var(--track); }
+tbody tr:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.bar { height: 8px; background: var(--track); border-radius: 4px; overflow: hidden; display: flex; min-width: 110px; }
+.bar i { display: block; height: 100%; background: var(--accent); transition: width .3s; }
+.bar i.r { background: var(--ok); }
+.badge { padding: 1px 8px; border-radius: 10px; font-size: 12px; border: 1px solid var(--line); }
+.badge.done { color: var(--ok); border-color: var(--ok); }
+.badge.failed { color: var(--err); border-color: var(--err); }
+.badge.map, .badge.reduce { color: var(--accent); border-color: var(--accent); }
+.worker { display: grid; grid-template-columns: 14px 1fr auto; gap: 4px 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.worker:last-child { border-bottom: 0; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--ok); margin-top: 5px; }
+.worker.dead .dot { background: var(--err); }
+.worker.dead .wname { text-decoration: line-through; color: var(--muted); }
+.wname { font-weight: 600; }
+.meta { color: var(--muted); font-size: 12px; grid-column: 2 / 4; }
+.cpu { width: 70px; height: 6px; background: var(--track); border-radius: 3px; overflow: hidden; align-self: center; }
+.cpu i { display: block; height: 100%; background: var(--warn); }
+#events { list-style: none; margin: 0; padding: 0; max-height: 340px; overflow: auto; }
+#events li { padding: 6px 8px; border-left: 3px solid var(--line); margin-bottom: 4px; }
+#events li.warning { border-color: var(--warn); } #events li.error { border-color: var(--err); }
+#events li.success { border-color: var(--ok); }
+#events time { color: var(--muted); font-size: 12px; margin-right: 8px; font-variant-numeric: tabular-nums; }
+#detail { white-space: pre-wrap; word-break: break-word; max-height: 260px; overflow: auto; font: 12px/1.4 ui-monospace, Consolas, monospace; margin: 0; }
+#toasts { position: fixed; right: 16px; bottom: 16px; display: grid; gap: 8px; z-index: 5; max-width: min(380px, calc(100vw - 32px)); }
+.toast { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 4px; padding: 10px 12px; box-shadow: 0 4px 16px rgba(0,0,0,.18); }
+.toast.warning { border-left-color: var(--warn); } .toast.error { border-left-color: var(--err); } .toast.success { border-left-color: var(--ok); }
+.empty { color: var(--muted); padding: 8px 0; }
+@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>SwarmReduce</h1>
+  <span class="sub" id="meta">secure distributed MapReduce</span>
+  <span id="conn">connecting…</span>
+</header>
+<main>
+  <div class="col">
+    <section>
+      <div class="hero">
+        <div><div class="big" id="rate">0</div><div class="sub">tasks finished per second (last 5 s)</div></div>
+        <div class="stats">
+          <div class="stat"><b id="s-workers">0</b><span>workers alive</span></div>
+          <div class="stat"><b id="s-pending">0</b><span>tasks waiting</span></div>
+          <div class="stat"><b id="s-running">0</b><span>tasks running</span></div>
+          <div class="stat"><b id="s-retries">0</b><span>retries</span></div>
+        </div>
+      </div>
+      <canvas id="chart" aria-label="Tasks finished per second over the last minute" role="img"></canvas>
+    </section>
+    <section>
+      <h2>Jobs</h2>
+      <table>
+        <thead><tr><th>Job</th><th>Status</th><th>Progress (map then reduce)</th><th>Time</th><th>Retries</th></tr></thead>
+        <tbody id="jobs"></tbody>
+      </table>
+      <div class="empty" id="jobs-empty">No jobs yet. Submit one with <code>python -m client.cli submit --job wordcount --file reviews.jsonl --wait</code></div>
+    </section>
+    <section>
+      <h2 id="detail-title">Job result</h2>
+      <pre id="detail">Select a job above to see its result.</pre>
+    </section>
+  </div>
+  <div class="col">
+    <section><h2>Workers</h2><div id="workers"></div><div class="empty" id="workers-empty">No worker connected.</div></section>
+    <section><h2>Security</h2>
+      <div id="security" class="sub"></div>
+    </section>
+    <section><h2>Events</h2><ul id="events"></ul></section>
+  </div>
+</main>
+<div id="toasts" aria-live="polite"></div>
+<script>
+const token = new URLSearchParams(location.search).get("token");
+const url = p => token ? p + (p.includes("?") ? "&" : "?") + "token=" + encodeURIComponent(token) : p;
+const $ = id => document.getElementById(id);
+let lastEvent = 0, selected = null, firstEvents = true;
+
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+const clock = ts => new Date(ts * 1000).toLocaleTimeString([], { hour12: false });
+
+function drawChart(series) {
+  const c = $("chart"), r = devicePixelRatio || 1, w = c.clientWidth, h = c.clientHeight;
+  c.width = w * r; c.height = h * r;
+  const g = c.getContext("2d"); g.scale(r, r); g.clearRect(0, 0, w, h);
+  const css = getComputedStyle(document.documentElement);
+  const max = Math.max(5, ...series), bw = w / series.length;
+  g.strokeStyle = css.getPropertyValue("--line"); g.fillStyle = css.getPropertyValue("--muted"); g.font = "11px system-ui";
+  g.beginPath(); g.moveTo(0, h - 0.5); g.lineTo(w, h - 0.5); g.stroke();
+  g.fillText(max + "/s", 2, 11); g.fillText("60 s ago", 2, h - 4);
+  g.fillStyle = css.getPropertyValue("--accent");
+  series.forEach((v, i) => { const bh = (v / max) * (h - 18); g.fillRect(i * bw + 1, h - bh, Math.max(1, bw - 2), bh); });
+}
+
+function renderWorkers(list) {
+  const box = $("workers"); box.replaceChildren();
+  $("workers-empty").hidden = list.length > 0;
+  list.slice().sort((a, b) => (a.state === "alive" ? 0 : 1) - (b.state === "alive" ? 0 : 1)).forEach(w => {
+    const row = el("div", "worker " + w.state);
+    row.append(el("span", "dot"), el("span", "wname", w.worker_id));
+    const cpu = el("div", "cpu"); const i = el("i"); i.style.width = Math.min(100, w.metrics.cpu || 0) + "%"; cpu.append(i);
+    row.append(cpu);
+    const task = w.state === "dead" ? "disconnected" : (w.current_task ? "running " + w.current_task : "idle");
+    row.append(el("div", "meta", `${task} · ${w.tasks_done} tasks done · heartbeat ${w.last_seen_ago}s ago · ${w.addr}`));
+    box.append(row);
+  });
+}
+
+function renderJobs(jobs) {
+  const body = $("jobs"); body.replaceChildren();
+  $("jobs-empty").hidden = jobs.length > 0;
+  jobs.slice().reverse().forEach(j => {
+    const tr = el("tr"); tr.tabIndex = 0;
+    tr.append(el("td", "", `${j.job_id} ${j.name}`));
+    const st = el("td"); st.append(el("span", "badge " + j.state, j.state)); tr.append(st);
+    const pm = j.map[1] ? j.map[0] / j.map[1] * 50 : 0, pr = j.reduce[1] ? j.reduce[0] / j.reduce[1] * 50 : 0;
+    const bar = el("div", "bar"); const a = el("i"), b = el("i", "r"); a.style.width = pm + "%"; b.style.width = pr + "%"; bar.append(a, b);
+    const pt = el("td"); pt.append(bar); tr.append(pt);
+    tr.append(el("td", "", j.elapsed + " s"), el("td", "", String(j.retries)));
+    const open = () => showResult(j.job_id);
+    tr.onclick = open; tr.onkeydown = e => { if (e.key === "Enter") open(); };
+    body.append(tr);
+  });
+}
+
+async function showResult(id) {
+  selected = id;
+  const r = await (await fetch(url("/api/result?id=" + id))).json();
+  $("detail-title").textContent = "Job " + id + " result";
+  $("detail").textContent = r.summary && r.summary.state === "failed" ? "Failed: " + r.summary.error
+    : r.result ? JSON.stringify(r.result, null, 1) : "Not finished yet (" + (r.summary ? r.summary.state : "unknown") + ").";
+}
+
+function toast(ev) {
+  const t = el("div", "toast " + ev.level, ev.message); $("toasts").append(t);
+  setTimeout(() => t.remove(), 6000);
+}
+
+function addEvents(list) {
+  const ul = $("events");
+  list.forEach(ev => {
+    const li = el("li", ev.level); li.append(el("time", "", clock(ev.ts)), document.createTextNode(ev.message));
+    ul.prepend(li);
+    if (!firstEvents && ev.level !== "info") toast(ev);
+    lastEvent = Math.max(lastEvent, ev.id);
+    if (ev.kind === "job_done" && ev.data.job_id === selected) showResult(selected);
+  });
+  while (ul.children.length > 60) ul.lastChild.remove();
+  firstEvents = false;
+}
+
+async function tick() {
+  try {
+    const s = await (await fetch(url("/api/state"))).json();
+    const evs = await (await fetch(url("/api/events?since=" + lastEvent))).json();
+    $("conn").textContent = "connected"; $("conn").className = "up";
+    const sch = s.scheduler, alive = s.workers.filter(w => w.state === "alive").length;
+    $("rate").textContent = (s.throughput.slice(-5).reduce((a, b) => a + b, 0) / 5).toFixed(1);
+    $("s-workers").textContent = alive; $("s-pending").textContent = sch.pending; $("s-running").textContent = sch.running;
+    $("s-retries").textContent = s.counters.task_retries || 0;
+    $("meta").textContent = `up ${Math.round(s.uptime)} s · ${s.tls ? "TLS on" : "TLS off"} · jobs: ${s.available_jobs.join(", ")}`;
+    const c = s.counters;
+    $("security").textContent = `${c.auth_failures || 0} failed logins · ${c.heartbeats_dropped || 0} forged heartbeats dropped · ` +
+      `${c.duplicate_results || 0} duplicate results ignored · banned: ` + (s.banned.length ? s.banned.map(b => b.ip + " (" + b.seconds_left + "s)").join(", ") : "none");
+    drawChart(s.throughput); renderWorkers(s.workers); renderJobs(sch.jobs); addEvents(evs);
+  } catch (e) { $("conn").textContent = "coordinator unreachable"; $("conn").className = ""; }
+}
+tick(); setInterval(tick, 1000);
+</script>
+</body>
+</html>

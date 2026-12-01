@@ -1,0 +1,176 @@
+2026-11-20 12:22:15	127.0.0.1	w1	worker_registered	w1-1
+2026-11-20 12:22:15	127.0.0.1	w2	worker_registered	w2-2
+2026-11-20 12:22:15	127.0.0.1	w3	worker_registered	w3-3
+2026-11-20 12:23:20	127.0.0.1	client:cli	connected	
+2026-11-20 12:23:20	127.0.0.1	client:cli	submit_job	j1 wordcount reviews.jsonl {'max_stars': 2}
+2026-11-20 16:59:23	127.0.0.1	w3	worker_registered	w3-4
+2026-11-20 16:59:23	127.0.0.1	w1	worker_registered	w1-5
+2026-11-20 16:59:23	127.0.0.1	w2	worker_registered	w2-6
+2026-11-20 23:40:59	127.0.0.1	w3	worker_registered	w3-1
+2026-11-20 23:40:59	127.0.0.1	w1	worker_registered	w1-2
+2026-11-20 23:40:59	127.0.0.1	w2	worker_registered	w2-3
+2026-11-20 23:41:54	127.0.0.1	client:cli	connected	
+2026-11-20 23:41:54	127.0.0.1	client:cli	submit_job	j1 wordcount reviews.jsonl {'max_stars': 2}
+2026-11-20 23:42:33	127.0.0.1	admin:bench	connected	
+2026-11-20 23:42:33	127.0.0.1	w1	worker_registered	w1-1
+2026-11-20 23:42:33	127.0.0.1	admin:bench	connected	
+2026-11-20 23:42:33	127.0.0.1	-	auth_failure	bad credentials for role 'client'
+2026-11-20 23:42:33	127.0.0.1	-	auth_failure	malformed handshake (invalid frame length 1000000000)
+2026-11-20 23:42:34	127.0.0.1	client:cli	connected	
+2026-11-20 23:42:34	127.0.0.1	client:cli	forbidden_request	role 'client' may not send 'get_task'
+2026-11-20 23:42:34	127.0.0.1	client:cli	connected	
+2026-11-20 23:42:34	127.0.0.1	-	auth_failure	bad credentials for role 'client'
+2026-11-20 23:42:34	127.0.0.1	-	auth_failure	bad credentials for role 'client'
+2026-11-20 23:42:34	127.0.0.1	-	auth_failure	bad credentials for role 'client'
+2026-11-20 23:42:34	127.0.0.1	-	auth_failure	bad credentials for role 'client'
+2026-11-20 23:42:34	127.0.0.1	-	auth_failure	bad credentials for role 'client'
+2026-11-20 23:42:34	127.0.0.1	-	ip_banned	8.0s
+2026-11-20 23:44:05	127.0.0.1	admin:bench	connected	
+2026-11-20 23:44:05	127.0.0.1	w1	worker_registered	w1-1
+2026-11-20 23:44:05	127.0.0.1	w3	worker_registered	w3-2
+2026-11-20 23:44:05	127.0.0.1	w2	worker_registered	w2-3
+2026-11-20 23:44:05	127.0.0.1	admin:bench	connected	
+2026-11-20 23:44:05	127.0.0.1	client:bench	connected	
+2026-11-20 23:44:05	127.0.0.1	client:bench	submit_job	j1 wordcount reviews.jsonl {'max_stars': 2}
+2026-11-20 23:44:51	127.0.0.1	admin:bench	connected	
+2026-11-20 23:44:51	127.0.0.1	w1	worker_registered	w1-1
+2026-11-20 23:44:51	127.0.0.1	admin:bench	connected	
+2026-11-20 23:44:51	127.0.0.1	client:bench	connected	
+2026-11-20 23:44:51	127.0.0.1	client:bench	submit_job	j1 wordcount reviews.jsonl {'min_stars': 1, 'max_stars': 5, 'top_n': 20}
+2026-11-20 23:44:53	127.0.0.1	admin:bench	connected	
+2026-11-20 23:44:53	127.0.0.1	w1	worker_registered	w1-1
+2026-11-20 23:44:53	127.0.0.1	w2	worker_registered	w2-2
+2026-11-20 23:44:53	127.0.0.1	admin:bench	connected	
+2026-11-20 23:44:53	127.0.0.1	client:bench	connected	
+2026-11-20 23:44:53	127.0.0.1	client:bench	submit_job	j1 wordcount reviews.jsonl {'min_stars': 1, 'max_stars': 5, 'top_n': 20}
+2026-11-20 23:44:54	127.0.0.1	admin:bench	connected	
+2026-11-20 23:44:55	127.0.0.1	w1	worker_registered	w1-1
+2026-11-20 23:44:55	127.0.0.1	w2	worker_registered	w2-2
+2026-11-20 23:44:55	127.0.0.1	w3	worker_registered	w3-3
+2026-11-20 23:44:55	127.0.0.1	w4	worker_registered	w4-4
+2026-11-20 23:44:55	127.0.0.1	admin:bench	connected	
+2026-11-20 23:44:55	127.0.0.1	client:bench	connected	
+2026-11-20 23:44:55	127.0.0.1	client:bench	submit_job	j1 wordcount reviews.jsonl {'min_stars': 1, 'max_stars': 5, 'top_n': 20}
+2026-11-20 23:45:26	127.0.0.1	t1	worker_registered	t1-1
+2026-11-20 23:45:26	127.0.0.1	t0	worker_registered	t0-2
+2026-11-20 23:45:26	127.0.0.1	client:cli	connected	
+2026-11-20 23:45:26	127.0.0.1	client:cli	connected	
+2026-11-20 23:45:26	127.0.0.1	client:cli	forbidden_request	role 'client' may not send 'get_task'
+2026-11-20 23:45:26	127.0.0.1	client:cli	connected	
+2026-11-20 23:45:26	127.0.0.1	client:cli	forbidden_request	role 'client' may not send 'stats'
+2026-11-20 23:45:26	127.0.0.1	admin:cli	connected	
+2026-11-20 23:45:27	127.0.0.1	client:cli	connected	
+2026-11-20 23:45:27	127.0.0.1	client:cli	submit_job	j1 wordcount reviews.jsonl {'max_stars': 2}
+2026-11-20 23:45:27	127.0.0.1	client:cli	connected	
+2026-11-20 23:45:27	127.0.0.1	client:cli	submit_job	j2 game_stats reviews.jsonl {}
+2026-11-20 23:45:27	127.0.0.1	client:cli	connected	
+2026-11-20 23:45:27	127.0.0.1	client:cli	submit_job	j3 volume reviews.jsonl {'granularity': 'hour'}
+2026-11-20 23:45:28	127.0.0.1	-	auth_failure	malformed handshake (invalid frame length 500000000)
+2026-11-20 23:45:28	127.0.0.1	-	auth_failure	bad credentials for role 'client'
+2026-11-21 03:14:58	127.0.0.1	w3	worker_registered	w3-4
+2026-11-21 03:14:58	127.0.0.1	w2	worker_registered	w2-6
+2026-11-21 03:14:58	127.0.0.1	w1	worker_registered	w1-5
+2026-11-21 08:20:26	127.0.0.1	w3	worker_registered	w3-8
+2026-11-21 08:20:26	127.0.0.1	w2	worker_registered	w2-7
+2026-11-21 08:20:26	127.0.0.1	w1	worker_registered	w1-9
+2026-11-21 08:59:13	127.0.0.1	w1	worker_registered	w1-10
+2026-11-21 08:59:13	127.0.0.1	w2	worker_registered	w2-12
+2026-11-21 08:59:13	127.0.0.1	w3	worker_registered	w3-11
+2026-11-21 12:05:24	127.0.0.1	w1	worker_registered	w1-13
+2026-11-21 12:05:24	127.0.0.1	w2	worker_registered	w2-14
+2026-11-21 12:05:24	127.0.0.1	w3	worker_registered	w3-15
+2026-11-22 00:08:16	127.0.0.1	w1	worker_registered	w1-16
+2026-11-22 00:08:16	127.0.0.1	w3	worker_registered	w3-17
+2026-11-22 00:08:16	127.0.0.1	w2	worker_registered	w2-18
+2026-11-22 06:21:52	127.0.0.1	w2	worker_registered	w2-19
+2026-11-22 06:21:52	127.0.0.1	w1	worker_registered	w1-20
+2026-11-22 06:21:52	127.0.0.1	w3	worker_registered	w3-21
+2026-11-22 11:22:30	127.0.0.1	w3	worker_registered	w3-23
+2026-11-22 11:22:30	127.0.0.1	w1	worker_registered	w1-24
+2026-11-22 11:22:30	127.0.0.1	w2	worker_registered	w2-22
+2026-11-22 12:11:17	127.0.0.1	w2	worker_registered	w2-25
+2026-11-22 12:11:17	127.0.0.1	w1	worker_registered	w1-26
+2026-11-22 12:11:17	127.0.0.1	w3	worker_registered	w3-27
+2026-11-23 18:49:24	127.0.0.1	t1	worker_registered	t1-1
+2026-11-23 18:49:24	127.0.0.1	t0	worker_registered	t0-2
+2026-11-23 18:49:24	127.0.0.1	client:cli	connected	
+2026-11-23 18:49:24	127.0.0.1	client:cli	connected	
+2026-11-23 18:49:24	127.0.0.1	client:cli	forbidden_request	role 'client' may not send 'get_task'
+2026-11-23 18:49:24	127.0.0.1	client:cli	connected	
+2026-11-23 18:49:24	127.0.0.1	client:cli	forbidden_request	role 'client' may not send 'stats'
+2026-11-23 18:49:24	127.0.0.1	admin:cli	connected	
+2026-11-23 18:49:25	127.0.0.1	client:cli	connected	
+2026-11-23 18:49:25	127.0.0.1	client:cli	submit_job	j1 wordcount reviews.jsonl {'max_stars': 2}
+2026-11-23 18:49:25	127.0.0.1	client:cli	connected	
+2026-11-23 18:49:25	127.0.0.1	client:cli	submit_job	j2 game_stats reviews.jsonl {}
+2026-11-23 18:49:25	127.0.0.1	client:cli	connected	
+2026-11-23 18:49:25	127.0.0.1	client:cli	submit_job	j3 volume reviews.jsonl {'granularity': 'hour'}
+2026-11-23 18:49:26	127.0.0.1	-	auth_failure	malformed handshake (invalid frame length 500000000)
+2026-11-23 18:49:26	127.0.0.1	-	auth_failure	bad credentials for role 'client'
+2026-11-23 20:05:41	127.0.0.1	w1	worker_registered	w1-1
+2026-11-23 20:05:41	127.0.0.1	w3	worker_registered	w3-2
+2026-11-23 20:05:41	127.0.0.1	w2	worker_registered	w2-3
+2026-11-23 20:06:00	127.0.0.1	client:cli	connected	
+2026-11-23 20:06:00	127.0.0.1	client:cli	submit_job	j1 wordcount reviews.jsonl {'max_stars': 2}
+2026-11-24 03:21:27	127.0.0.1	w2	worker_registered	w2-4
+2026-11-24 03:21:27	127.0.0.1	w3	worker_registered	w3-5
+2026-11-24 03:21:27	127.0.0.1	w1	worker_registered	w1-6
+2026-11-24 05:47:01	127.0.0.1	w3	worker_registered	w3-7
+2026-11-24 05:47:01	127.0.0.1	w1	worker_registered	w1-8
+2026-11-24 05:47:01	127.0.0.1	w2	worker_registered	w2-9
+2026-11-24 06:16:00	127.0.0.1	w3	worker_registered	w3-10
+2026-11-24 06:16:00	127.0.0.1	w1	worker_registered	w1-11
+2026-11-24 06:16:00	127.0.0.1	w2	worker_registered	w2-12
+2026-11-24 08:22:49	127.0.0.1	w1	worker_registered	w1-13
+2026-11-24 08:22:49	127.0.0.1	w2	worker_registered	w2-14
+2026-11-24 08:22:49	127.0.0.1	w3	worker_registered	w3-15
+2026-11-24 08:29:50	127.0.0.1	w1	worker_registered	w1-16
+2026-11-24 08:29:50	127.0.0.1	w2	worker_registered	w2-17
+2026-11-24 08:29:51	127.0.0.1	w3	worker_registered	w3-18
+2026-11-24 10:46:36	127.0.0.1	w1	worker_registered	w1-1
+2026-11-24 10:46:36	127.0.0.1	w3	worker_registered	w3-2
+2026-11-24 10:46:36	127.0.0.1	w2	worker_registered	w2-3
+2026-11-24 10:46:49	127.0.0.1	client:cli	connected	
+2026-11-24 10:46:49	127.0.0.1	client:cli	submit_job	j1 wordcount reviews.jsonl {'max_stars': 2}
+2026-11-24 10:49:12	127.0.0.1	w1	worker_registered	w1-4
+2026-11-24 10:49:12	127.0.0.1	w2	worker_registered	w2-5
+2026-11-24 10:49:12	127.0.0.1	w3	worker_registered	w3-6
+2026-11-24 10:54:51	127.0.0.1	w1	worker_registered	w1-7
+2026-11-24 10:54:51	127.0.0.1	w2	worker_registered	w2-8
+2026-11-24 10:54:51	127.0.0.1	w3	worker_registered	w3-9
+2026-11-24 10:59:38	127.0.0.1	w3	worker_registered	w3-10
+2026-11-24 10:59:38	127.0.0.1	w1	worker_registered	w1-11
+2026-11-24 10:59:38	127.0.0.1	w2	worker_registered	w2-12
+2026-11-24 11:03:22	127.0.0.1	w2	worker_registered	w2-13
+2026-11-24 11:03:22	127.0.0.1	w3	worker_registered	w3-14
+2026-11-24 11:03:22	127.0.0.1	w1	worker_registered	w1-15
+2026-11-24 11:06:43	127.0.0.1	w3	worker_registered	w3-16
+2026-11-24 11:06:43	127.0.0.1	w2	worker_registered	w2-17
+2026-11-24 11:06:43	127.0.0.1	w1	worker_registered	w1-18
+2026-11-24 11:07:28	127.0.0.1	w1	worker_registered	w1-19
+2026-11-24 11:07:28	127.0.0.1	w3	worker_registered	w3-20
+2026-11-24 11:07:28	127.0.0.1	w2	worker_registered	w2-21
+2026-11-24 11:18:42	127.0.0.1	w2	worker_registered	w2-22
+2026-11-24 11:18:42	127.0.0.1	w1	worker_registered	w1-23
+2026-11-24 11:18:42	127.0.0.1	w3	worker_registered	w3-24
+2026-11-24 11:20:30	127.0.0.1	w1	worker_registered	w1-25
+2026-11-24 11:20:31	127.0.0.1	w3	worker_registered	w3-26
+2026-11-24 11:20:31	127.0.0.1	w2	worker_registered	w2-27
+2026-11-24 11:22:03	127.0.0.1	w2	worker_registered	w2-28
+2026-11-24 11:22:03	127.0.0.1	w1	worker_registered	w1-29
+2026-11-24 11:22:03	127.0.0.1	w3	worker_registered	w3-30
+2026-11-24 11:28:23	127.0.0.1	w1	worker_registered	w1-31
+2026-11-24 11:28:23	127.0.0.1	w2	worker_registered	w2-32
+2026-11-24 11:28:23	127.0.0.1	w3	worker_registered	w3-33
+2026-11-24 11:39:44	127.0.0.1	w3	worker_registered	w3-34
+2026-11-24 11:39:44	127.0.0.1	w2	worker_registered	w2-35
+2026-11-24 11:39:44	127.0.0.1	w1	worker_registered	w1-36
+2026-11-24 11:40:05	127.0.0.1	w3	worker_registered	w3-37
+2026-11-24 11:40:05	127.0.0.1	w2	worker_registered	w2-38
+2026-11-24 11:40:05	127.0.0.1	w1	worker_registered	w1-39
+2026-11-24 11:54:27	127.0.0.1	w1	worker_registered	w1-40
+2026-11-24 11:54:27	127.0.0.1	w2	worker_registered	w2-41
+2026-11-24 11:54:27	127.0.0.1	w3	worker_registered	w3-42
+2026-11-24 17:28:43	127.0.0.1	w1	worker_registered	w1-43
+2026-11-24 17:28:43	127.0.0.1	w3	worker_registered	w3-44
+2026-11-24 17:28:43	127.0.0.1	w2	worker_registered	w2-45

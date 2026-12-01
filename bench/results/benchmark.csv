@@ -1,0 +1,7 @@
+mode,units,seconds,speedup,same_result
+serial,1,0.721,1.0,True
+threads x4,4,0.699,1.032,True
+processes x4,4,0.397,1.817,True
+distributed 1 worker(s),1,1.019,0.708,True
+distributed 2 worker(s),2,0.563,1.282,True
+distributed 4 worker(s),4,0.364,1.979,True
